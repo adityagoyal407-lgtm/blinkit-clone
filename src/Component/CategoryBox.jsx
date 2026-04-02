@@ -29,11 +29,11 @@ export default function CategoryBox() {
       <div className="grid grid-cols-2 sm:grid-cols-4  md:grid-cols-5 lg:grid-cols-10">
         {categories.map((cat_img, idx) => {
           return (
-            <img
-              src={`images/${cat_img}`}
-              alt=""
-              className="my-1 cursor-pointer hover:translate-y-1 transition-transform duration-300"
-            />
+           <img
+  src={`images/${cat_img}`}
+  alt=""
+  className="w-full max-w-[120px] sm:max-w-[140px] md:max-w-[160px] lg:max-w-[180px] mx-auto h-auto object-contain my-1 cursor-pointer hover:translate-y-1 transition-transform duration-300"
+/>
           );
         })}
       </div>

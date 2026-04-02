@@ -5,7 +5,7 @@ import ItemBox from "../Component/ItemBox";
 export default function Hookahpage() {
   return (
     <div>
-      <div className="w-[1220px] mx-auto">
+      <div className="max-w-7xl mx-auto">
         <section className="rounded-[3px] shadow-[0_2px_2px_0_rgba(0,0,0,0.22)]">
           <div className="p-3 bg-white border-[.8px] border-[rgb(232,232,232)]">
             <h1 className="text-[13px] font-semibold leading-[19.5px] text-[rgb(31,31,31)]">

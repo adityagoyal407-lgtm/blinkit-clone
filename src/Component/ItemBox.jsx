@@ -39,7 +39,7 @@ export default function ItemBox({ product }) {
         </div>
 
         <div className="mb-2">
-          <h3 className="capitalize text-[13px] font-semibold text-[rgb(31,31,31)] mb-1.5">
+          <h3 className="capitalize text-[13px] font-semibold text-[rgb(31,31,31)] mb-1.5 line-clamp-1">
             {product.name}
           </h3>
           <span className="text-[rgb(102,102,102)] text-[12px] ">

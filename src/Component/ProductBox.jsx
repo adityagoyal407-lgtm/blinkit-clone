@@ -8,14 +8,17 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 import {
-  Dairy, Tobacco, Munchies, Hookah,
-  Mouthfresheners, ColdDrinks, Candies,
+  Dairy,
+  Tobacco,
+  Munchies,
+  Hookah,
+  Mouthfresheners,
+  ColdDrinks,
+  Candies,
 } from "../data";
 
 import NextArrow from "./NextArrow";
 import PrevArrow from "./PrevArrow";
-
-
 
 export default function ProductBox() {
   const categories = [
@@ -23,7 +26,11 @@ export default function ProductBox() {
     { title: "Rolling paper & tobacco", data: Tobacco, link: "/tobacco" },
     { title: "Snacks & Munchies", data: Munchies, link: "/munchies" },
     { title: "Hookah", data: Hookah, link: "/hookah" },
-    { title: "Mouth fresheners", data: Mouthfresheners, link: "/mouthfreshner" },
+    {
+      title: "Mouth fresheners",
+      data: Mouthfresheners,
+      link: "/mouthfreshner",
+    },
     { title: "Cold Drinks & Juices", data: ColdDrinks, link: "/colddrinks" },
     { title: "Candies & Gums", data: Candies, link: "/candies" },
   ];
@@ -32,11 +39,11 @@ export default function ProductBox() {
     <Container>
       <div className="py-6 gap-x-5">
         {categories.map((cat, index) => (
-          <ProductSection 
-            key={index} 
-            title={cat.title} 
-            data={cat.data} 
-            link={cat.link} 
+          <ProductSection
+            key={index}
+            title={cat.title}
+            data={cat.data}
+            link={cat.link}
           />
         ))}
       </div>
@@ -47,18 +54,18 @@ export default function ProductBox() {
 const ProductSection = ({ title, data, link }) => {
   const settings = {
     dots: false,
-    infinite: false, 
+    infinite: false,
     speed: 500,
-    slidesToShow: 7, 
     slidesToScroll: 3,
+    variableWidth: true, // ✅ keep this
     nextArrow: <NextArrow />,
     prevArrow: <PrevArrow />,
     responsive: [
-      { breakpoint: 1280, settings: { slidesToShow: 5, slidesToScroll: 2 } },
-      { breakpoint: 1024, settings: { slidesToShow: 4, slidesToScroll: 2 } },
-      { breakpoint: 768, settings: { slidesToShow: 3, slidesToScroll: 1, arrows: false } }, // Mobile pe arrows hide kar diye
-      { breakpoint: 480, settings: { slidesToShow: 2, slidesToScroll: 1, arrows: false } }
-    ]
+      { breakpoint: 1280, settings: { slidesToScroll: 2 } },
+      { breakpoint: 1024, settings: { slidesToScroll: 2 } },
+      { breakpoint: 768, settings: { slidesToScroll: 1 } },
+      { breakpoint: 480, settings: { slidesToScroll: 1 } },
+    ],
   };
 
   return (
@@ -71,11 +78,11 @@ const ProductSection = ({ title, data, link }) => {
           </span>
         </Link>
       </div>
-      
+
       <div className="px-4 ">
         <Slider {...settings}>
           {data.slice(0, 15).map((product, idx) => (
-            <div key={idx} className="px-2 flex gap-x-5 "> 
+            <div key={idx} className="px-2">
               <ItemBox product={product} />
             </div>
           ))}
