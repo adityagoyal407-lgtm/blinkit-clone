@@ -81,7 +81,7 @@ const ProductSection = ({ title, data, link }) => {
 
       <div className="px-4 ">
         <Slider {...settings}>
-          {data.slice(0, 15).map((product, idx) => (
+          {data.slice(0, 20).map((product, idx) => (
             <div key={idx} className="px-2">
               <ItemBox product={product} />
             </div>
