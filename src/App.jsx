@@ -3,7 +3,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-import MainLayout from './page/Mainlayout.jsx'
+import MainLayout from './page/MainLayout.jsx'
 import Home from './page/Home.jsx'
 import AddTocart from './page/AddTocart.jsx'
 import Dairypage from './page/Dairypage.jsx'
