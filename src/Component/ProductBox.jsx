@@ -37,7 +37,7 @@ export default function ProductBox() {
 
   return (
     <Container>
-      <div className="py-6 gap-x-5">
+      <div className="gap-x-5">
         {categories.map((cat, index) => (
           <ProductSection
             key={index}
@@ -56,8 +56,9 @@ const ProductSection = ({ title, data, link }) => {
     dots: false,
     infinite: false,
     speed: 500,
+    slidesToShow: 6,
     slidesToScroll: 3,
-    variableWidth: true, // ✅ keep this
+    variableWidth: true, //  iski help se item ki width change nhi hogi baar baar
     nextArrow: <NextArrow />,
     prevArrow: <PrevArrow />,
     responsive: [
@@ -79,9 +80,9 @@ const ProductSection = ({ title, data, link }) => {
         </Link>
       </div>
 
-      <div className="px-4 ">
+      <div className="px-4 overflow-hidden">
         <Slider {...settings}>
-          {data.slice(0, 20).map((product, idx) => (
+          {data.slice(0, 15).map((product, idx) => (
             <div key={idx} className="px-2">
               <ItemBox product={product} />
             </div>

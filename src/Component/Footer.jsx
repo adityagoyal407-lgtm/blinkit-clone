@@ -1,114 +1,146 @@
-import Container from "./Container.jsx";
+import React from "react";
+
+const UsefulLinks1 = [
+     { ID: 1, label: "Blog", href: "/" },
+     { ID: 2, label: "Privacy", href: "/" },
+     { ID: 3, label: "Terms", href: "/" },
+     { ID: 4, label: "FAQs", href: "/" },
+     { ID: 5, label: "Security", href: "/" },
+     { ID: 6, label: "Contact", href: "/" }
+]
+
+const UsefulLinks2 = [
+     { ID: 1, label: "Partner", href: "/" },
+     { ID: 2, label: "Franchise", href: "/" },
+     { ID: 3, label: "Seller", href: "/" },
+     { ID: 4, label: "Warehouse", href: "/" },
+     { ID: 5, label: "Deliver", href: "/" },
+     { ID: 6, label: "Resources", href: "/" }
+]
+
+const UsefulLinks3 = [
+     { ID: 1, label: "Recipes", href: "/" },
+     { ID: 2, label: "Bistro", href: "/" },
+     { ID: 3, label: "District", href: "/" },
+]
+
+const Categories1 = [
+     { ID: 1, label: "Vegetables & Fruits", href: "/" },
+     { ID: 2, label: "Cold Drinks & Juices", href: "/" },
+     { ID: 3, label: "Bakery & Biscuits", href: "/" },
+     { ID: 4, label: "Dry Fruits, Masala & Oil", href: "/" },
+     { ID: 5, label: "Paan Corner", href: "/" },
+     { ID: 6, label: "Pharma & Wellness", href: "/" },
+     { ID: 7, label: "Personal Care", href: "/" },
+     { ID: 8, label: "Kitchen & Dining", href: "/" },
+     { ID: 9, label: "Stationery Needs", href: "/" },
+     { ID: 10, label: "Print Store", href: "/" }
+]
+
+const Categories2 = [
+     { ID: 1, label: "Dairy & Breakfast", href: "/" },
+     { ID: 2, label: "Instant & Frozen Food", href: "/" },
+     { ID: 3, label: "Sweet Tooth", href: "/" },
+     { ID: 4, label: "Sauces & Spreads", href: "/" },
+     { ID: 5, label: "Organic & Premium", href: "/" },
+     { ID: 6, label: "Cleaning Essentials", href: "/" },
+     { ID: 7, label: "Pet Care", href: "/" },
+     { ID: 8, label: "Fashion & Accessories", href: "/" },
+     { ID: 9, label: "Books", href: "/" },
+     { ID: 10, label: "E-Gift Cards", href: "/" }
+]
+
+const Categories3 = [
+     { ID: 1, label: "Munchies", href: "/" },
+     { ID: 2, label: "Tea, Coffee & Milk Drinks", href: "/" },
+     { ID: 3, label: "Atta, Rice & Dal", href: "/" },
+     { ID: 4, label: "Chicken, Meat & Fish", href: "/" },
+     { ID: 5, label: "Baby Care", href: "/" },
+     { ID: 6, label: "Home Furnishing & Decor", href: "/" },
+     { ID: 7, label: "Beauty & Cosmetics", href: "/" },
+     { ID: 8, label: "Electronics & Electricals", href: "/" },
+     { ID: 9, label: "Toys & Games", href: "/" },
+     { ID: 10, label: "Rakhi Gifts", href: "/" }
+]
+
 export default function Footer() {
-    return (
-        <Container>
-        <div>
-            <div className="grid grid-cols-3 justify-around capitalize mx-auto mb-10 mt-12 ">
-                <div className="Col-span-auto justify-center ">
-                    <h3 className="my-3-[18px] font-semibold text-[rgb(0,0,0)] ">Useful Links</h3>
-                    <div className="grid grid-cols-3 gap-6 ">
-                        <div>
-                            <ul className="text-[14px] text-[rgb(102,102,102)]">
-                                <li className="my-3">blog  </li>
-                                <li className="my-3">Privacy</li>
-                                <li className="my-3"> terms</li>
-                                <li className="my-3"> FAQs </li>
-                                <li className="my-3"> Security</li>
-                                <li className="my-3"> contact </li>
+     return (
+          <footer className="max-w-[1280px] lg:mt-12 mx-auto grid min-[1021px]:grid-cols-3 px-4 min-[1021px]:px-0">
+               <div className="col-span-1 mt-5 mb-10">
+                    <h3 className="text-lg font-semibold text-black my-6">Useful Links</h3>
 
-                            </ul>
-                        </div>
-                        <div>
-                            <ul className="text-[14px] text-[rgb(102,102,102)]">
-                                <li className="my-3">partner</li>
-                                <li className="my-3">franchise</li>
-                                <li className="my-3"> seller</li>
-                                <li className="my-3"> warehouse </li>
-                                <li className="my-3"> deliver</li>
-                                <li className="my-3"> resources </li>
+                    <div className="grid grid-cols-3 gap-x-25 min-[1021px]:gap-x-6">
+                         <ul className="grid gap-y-3 text-sm text-[#666666]">
+                              {
+                                   UsefulLinks1.map((Links) => (
+                                        <li key={Links.ID}>
+                                             <a href={Links.href}>{Links.label}</a>
+                                        </li>
+                                   ))
+                              }
+                         </ul>
 
-                            </ul>
-                        </div>
-                        <div>
-                            <ul className="text-[14px] text-[rgb(102,102,102)]">
-                                <li className="my-3">recipes</li>
-                                <li className="my-3">bistro </li>
-                                <li className="my-3">district</li>
+                         <ul className="grid gap-y-3 text-sm text-[#666666]">
+                              {
+                                   UsefulLinks2.map((Links) => (
+                                        <li key={Links.ID}>
+                                             <a href={Links.href}>{Links.label}</a>
+                                        </li>
+                                   ))
+                              }
+                         </ul>
 
-                            </ul>
-                        </div>
+                         <ul className="grid grid-rows-6 gap-y-3 text-sm text-[#666666]">
+                              {
+                                   UsefulLinks3.map((Links) => (
+                                        <li key={Links.ID}>
+                                             <a href={Links.href}>{Links.label}</a>
+                                        </li>
+                                   ))
+                              }
+                         </ul>
                     </div>
-                </div>
-                <div className="col-span-2">
-                    <h3 className="my-3-[18px] font-semibold text-[rgb(0,0,0)] ">Categories
-                        <span className="text-[16px] text-[rgb(12,131,31)] px-4 lowercase">see all</span>
-                    </h3>
-                    <div className="grid grid-cols-3">
-                        <div>
-                            <ul className="text-[14px] text-[rgb(102,102,102)]">
-                                <li className="my-3"> Vegetables & Fruits</li>
-                                <li className="my-3"> Cold Drinks & Juices</li>
-                                <li className="my-3">Bakery & Biscuits </li>
-                                <li className="my-3"> Dry Fruits, Masala & Oil</li>
-                                <li className="my-3"> Paan Corner</li>
-                                <li className="my-3">Pharma & Wellness </li>
-                                <li className="my-3">Personal Care </li>
-                                <li className="my-3">Kitchen & Dining </li>
-                                <li className="my-3"> Stationery Needs</li>
-                                <li className="my-3">Print Store</li>
+               </div>
 
-                            </ul>
-                        </div>
-                        <div>
-                            <ul className="text-[14px] text-[rgb(102,102,102)]">
-                                <li className="my-3"> Dairy & Breakfast</li>
-                                <li className="my-3">Instant & Frozen Food </li>
-                                <li className="my-3">Sweet Tooth </li>
-                                <li className="my-3"> Sauces & Spreads</li>
-                                <li className="my-3"> Organic & Premium</li>
-                                <li className="my-3"> Cleaning Essentials</li>
-                                <li className="my-3"> Pet Care</li>
-                                <li className="my-3"> Fashion & Accessories</li>
-                                <li className="my-3">Books</li>
-                                <li className="my-3">E-Gift Cards</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <ul className="text-[14px] text-[rgb(102,102,102)]">
-                                <li className="my-3">Munchies </li>
-                                <li className="my-3"> Tea, Coffee & Milk Drinks</li>
-                                <li className="my-3"> Atta, Rice & Dal</li>
-                                <li className="my-3">Chicken, Meat & Fish </li>
-                                <li className="my-3">Baby Care </li>
-                                <li className="my-3"> Home Furnishing & Decor</li>
-                                <li className="my-3"> Beauty & Cosmetics</li>
-                                <li className="my-3"> Electronics & Electricals</li>
-                                <li className="my-3">Toys & Games</li>
-                                <li className="my-3">Rakhi Gifts</li>
-                            </ul>
-                        </div>
+
+               <div className="col-span-2 mt-5 mb-10">
+                    <div className="flex items-center justify-between min-[1021px]:justify-start">
+                         <h3 className="text-lg font-semibold text-black my-6">Categories</h3>
+                         <a href="/" className="text-base text-[rgb(12,131,31)] flex items-center justify-center cursor-pointer pl-4">see all</a>
                     </div>
-                </div>
-            </div>
 
-            <div className="grid grid-cols-3  w-[1002px] mx-auto">
-                <div>
-                    <span className="text-[12px] text-[rgb(102,102,102)]"> © Blink Commerce Private Limited, 2016-2025</span>
-                </div>
-                <div className="flex gap-4 justify-around items-center">
-                    <span className="text-[14px] font-semibold text-[rgb(102,102,102)]">Download App</span>
-                    <img src="images/176.png" alt="" width={"92px"} height={"30px"}/>
-                    <img src="images/177.png" alt=""  width={"92px"} height={"30px"}/>
-                </div>
-                <div></div>
-            </div>
+                    <div className="grid grid-cols-3 gap-x-6">
+                         <ul className="grid gap-y-3 text-sm text-[#666666]">
+                              {
+                                   Categories1.map((Links) => (
+                                        <li key={Links.ID}>
+                                             <a href={Links.href}>{Links.label}</a>
+                                        </li>
+                                   ))
+                              }
+                         </ul>
 
-            <div className="text-start my-3 mx-auto w-fit">
-                <span className="text-[14px] text-[rgb(102,102,102)] mx-auto ">“Blinkit” is owned & managed by "Blink Commerce Private Limited" and is not related, linked or interconnected in whatsoever manner or nature, to “GROFFR.COM” which is a real estate services business operated by “Redstone Consultancy Services Private Limited”.
-                </span>
-            </div>
-        </div>
-        </Container>
-    )
+                         <ul className="grid gap-y-3 text-sm text-[#666666]">
+                              {
+                                   Categories2.map((Links) => (
+                                        <li key={Links.ID}>
+                                             <a href={Links.href}>{Links.label}</a>
+                                        </li>
+                                   ))
+                              }
+                         </ul>
+
+                         <ul className="grid gap-y-3 text-sm text-[#666666]">
+                              {
+                                   Categories3.map((Links) => (
+                                        <li key={Links.ID}>
+                                             <a href={Links.href}>{Links.label}</a>
+                                        </li>
+                                   ))
+                              }
+                         </ul>
+                    </div>
+               </div>
+          </footer>
+     )
 }
-

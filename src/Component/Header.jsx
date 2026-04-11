@@ -21,7 +21,7 @@ export default function Header() {
 
   return (
     <>
-      <div className="w-full border-b border-[#eeeeee] bg-white px-3 pt-5 lg:py-5 z-20 sticky top-0 grid grid-cols-5 items-center">
+      <div className="w-full border-b border-[#eeeeee] bg-white px-3  z-20 sticky top-0 grid grid-cols-5 items-center">
         {/* Logo (desktop) */}
         <div className="hidden lg:flex justify-center items-center h-full">
           <div className="w-fit grid items-center h-full border-e border-[#eeeeee] px-7">
@@ -59,35 +59,30 @@ export default function Header() {
           </div>
         </div>
 
-        <div className="flex gap-3 justify-center items-center">
-          <FaRegUserCircle className="lg:hidden" fontSize={32} />
+           <div className="flex gap-5 justify-center items-center">
+          {/* MOBILE: cart me item ho tabhi cart button dikhana, warna user icon */}
+          {itemsCount > 0 ? (
+            <Link to="/cart" className="lg:hidden">
+              <button className="flex items-center gap-2 px-3 py-2 rounded-md bg-[rgb(12,131,31)] text-white font-semibold">
+                <PiShoppingCart size={22} />
+                <span className="text-sm">₹{totalPrice}</span>
+              </button>
+            </Link>
+          ) : (
+            <FaRegUserCircle className="lg:hidden" fontSize={32} />
+          )}
 
+          {/* Desktop login text */}
           <span className="hidden lg:block font-semibold">Login</span>
 
-          {/* MOBILE CART -> /cart page  yha pr jb mobile me dekhenge to wo new page load kr dega*/}
-          <Link to="/cart" className="lg:hidden ">
-            <button className="flex items-center gap-2 px-3 py-2 rounded-md bg-[rgb(12,131,31)] text-white font-semibold">
-              <PiShoppingCart size={22} />
-              {itemsCount === 0 ? (
-                <span className="text-sm">My Cart</span>
-              ) : (
-                <span className="text-sm">₹{totalPrice}</span>
-              )}
-            </button>
-          </Link>
-
-          {/* mobile se upper wale devices me  -> toggle drawer  yha pr cart togel hoga  */}
+          {/* Desktop cart toggle */}
           <button
             type="button"
             onClick={() => setIsCartOpen((prev) => !prev)}
             className="hidden lg:flex items-center gap-2 px-4 py-2 rounded-md bg-[rgb(12,131,31)] text-white font-semibold relative shadow-sm"
           >
             <PiShoppingCart size={20} />
-            {itemsCount === 0 ? (
-              <span>My Cart</span>
-            ) : (
-              <span>₹{totalPrice}</span>
-            )}
+            {itemsCount === 0 ? <span>My Cart</span> : <span>₹{totalPrice}</span>}
 
             {itemsCount > 0 && (
               <span className="absolute -top-2 -right-5 text-white bg-[rgb(12,131,31)] text-xs px-2 py-[2px] rounded-full font-semibold">
